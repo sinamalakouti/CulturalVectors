@@ -181,6 +181,44 @@ class="external-link button is-normal is-rounded is-dark">
   </div>
 </section>
 
+  <!-- LEARNING CULTURAL VECTORS -->
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-3 has-text-centered">
+      Learning and Controlling Cultural Vectors
+    </h2>
+
+    <div class="content has-text-justified">
+      <p>
+        Cultural vectors provide a simple mechanism for
+        representing and controlling cultural knowledge in
+        text-to-image diffusion models. We show that cultural
+        vectors can be effectively learned from synthetic data,
+        improving cultural faithfulness by 18.9% over the
+        pre-trained model on CULTIVate.
+        By scaling cultural vectors at inference time,
+        we can control the strength of cultural adaptation
+        while mitigating cultural exaggeration and hallucination.
+      </p>
+    </div>
+
+    <div class="has-text-centered">
+      <img src="static/images/scaling.png"
+           alt="Effect of inference-time cultural vector scaling"
+           style="width: 100%;"
+           loading="lazy"/>
+
+      <p class="subtitle is-6"
+         style="margin-top: 1rem;">
+        Inference-time scaling controls the trade-off between
+        cultural alignment and exaggeration.
+      </p>
+    </div>
+
+  </div>
+</section>
+  
 
 <!-- OVERVIEW IMAGE SECTION
 Currently hidden until a figure is available.
