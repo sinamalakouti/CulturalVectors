@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Primary Meta Tags -->
-  <meta name="title" content="Learning Cultural Vectors for Cross-Cultural Generation - Sina Malakouti, Deepti Ghadiyaram, Boqing Gong, Adriana Kovashka">
-  <meta name="description" content="Learning controllable cultural representations in text-to-image diffusion models through cultural vectors, with analysis of scaling, synthetic data, representation structure, compositionality, and cross-cultural generalization.">
+  <meta name="title" content="Learning Cultural Vectors for Cross-Cultural Generation">
+  <meta name="description" content="Learning, controlling, and composing cultural representations in text-to-image diffusion models through cultural vectors.">
   <meta name="keywords" content="Cultural Generation, Text-to-Image Models, Diffusion Models, Cultural Vectors, Task Vectors, Model Merging, Cross-Cultural Generation">
   <meta name="author" content="Sina Malakouti, Deepti Ghadiyaram, Boqing Gong, Adriana Kovashka">
 
@@ -30,281 +31,318 @@
 
 <main id="main-content">
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-body">
-<div class="container is-max-desktop">
-<div class="columns is-centered">
-<div class="column has-text-centered">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
 
-<h1 class="title is-1 publication-title">
-Learning Cultural Vectors for Cross-Cultural Generation
-</h1>
+            <h1 class="title is-1 publication-title">
+              Learning Cultural Vectors for Cross-Cultural Generation
+            </h1>
 
-<!-- <p class="is-size-5 has-text-grey" style="margin-bottom: 1.25rem;">
-this page is under development
-</p>
+            <!-- Authors -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://sinamalakouti.github.io">Sina Malakouti</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://deeptigp.github.io/">Deepti Ghadiyaram</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://boqinggong.github.io/">Boqing Gong</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://people.cs.pitt.edu/~kovashka/">Adriana Kovashka</a><sup>1</sup>
+              </span>
+            </div>
 
-<div class="is-size-5 publication-authors">
-<span class="author-block">
-<a href="https://sinamalakouti.github.io">Sina Malakouti</a>,
-</span>
-<span class="author-block">
-<a href="https://deeptigp.github.io/">Deepti Ghadiyaram</a>,
-</span>
-<span class="author-block">
-<a href="https://boqinggong.github.io/">Boqing Gong</a>,
-</span>
-<span class="author-block">
-<a href="https://people.cs.pitt.edu/~kovashka/">Adriana Kovashka</a>
-</span>
-</div>
+            <!-- Affiliations -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <sup>1</sup> University of Pittsburgh
+              </span>
+              &nbsp;&nbsp;
+              <span class="author-block">
+                <sup>2</sup> Boston University
+              </span>
+            </div>
 
-<div class="is-size-5 publication-authors">
-<span class="author-block">
-University of Pittsburgh and Boston University<br>
-The Fortieth Annual Conference on Neural Information Processing Systems (NeurIPS), 2026
-</span>
-</div> -->
+            <!-- Conference -->
+            <div class="is-size-4 has-text-weight-semibold"
+                 style="margin-top: 0.75rem;">
+              NeurIPS 2026
+            </div>
 
-<div class="is-size-5 publication-authors">
-  <span class="author-block">
-    <a href="https://sinamalakouti.github.io">Sina Malakouti</a><sup>1</sup>,
-  </span>
-  <span class="author-block">
-    <a href="https://deeptigp.github.io/">Deepti Ghadiyaram</a><sup>2</sup>,
-  </span>
-  <span class="author-block">
-    <a href="https://boqinggong.github.io/">Boqing Gong</a><sup>2</sup>,
-  </span>
-  <span class="author-block">
-    <a href="https://people.cs.pitt.edu/~kovashka/">Adriana Kovashka</a><sup>1</sup>
-  </span>
-</div>
+            <!-- Publication Links -->
+            <div class="column has-text-centered">
+              <div class="publication-links">
 
-<div class="is-size-5 publication-authors">
-  <span class="author-block">
-    <sup>1</sup> University of Pittsburgh
-  </span>
-  &nbsp;&nbsp;
-  <span class="author-block">
-    <sup>2</sup> Boston University
-  </span>
-</div>
+                <!-- Paper -->
+                <span class="link-block">
+                  <a href="static/pdfs/paper.pdf"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
 
-<div class="is-size-4 has-text-weight-semibold"
-     style="margin-top: 0.75rem;">
-  NeurIPS 2026
-</div>
+                <!-- Code -->
+                <span class="link-block">
+                  <a href="https://github.com/sinamalakouti/CulturalVectors"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
 
-<div class="column has-text-centered">
-<div class="publication-links">
+                <!-- arXiv: Uncomment when available
+                <span class="link-block">
+                  <a href="YOUR_ARXIV_URL"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                -->
 
-<span class="link-block">
-<a href="https://github.com/sinamalakouti/CulturalVectors" target="_blank"
-class="external-link button is-normal is-rounded is-dark">
-<span class="icon"><i class="fab fa-github"></i></span>
-<span>Code</span>
-</a>
-</span>
+              </div>
+            </div>
 
-<span class="link-block">
-<a href="https://sinamalakouti.github.io/CulturalVectors/" target="_blank"
-class="external-link button is-normal is-rounded is-dark">
-<span class="icon"><i class="fas fa-file-pdf"></i></span>
-<span>Paper (Coming Soon)</span>
-</a>
-</span>
-
-<span class="link-block">
-<a href="https://sinamalakouti.github.io/CulturalVectors/" target="_blank"
-class="external-link button is-normal is-rounded is-dark">
-<span class="icon"><i class="ai ai-arxiv"></i></span>
-<span>arXiv (Coming Soon)</span>
-</a>
-</span>
-
-</div>
-</div>
-
-</div>
-</div>
-</div>
-</div>
-</section>
-
-
-<!-- ABSTRACT -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-
-        <h2 class="title is-3">Abstract</h2>
-
-        <div class="content has-text-justified">
-          <p>
-            Text-to-image diffusion models often struggle to faithfully
-            represent diverse cultural contexts. We study culturally
-            grounded image generation through cultural vectors, defined
-            as the difference between model parameters fine-tuned on
-            culturally grounded data and their pre-trained counterparts.
-            First, we show that scaling cultural vectors at inference
-            time controls the trade-off between cultural alignment,
-            exaggeration, and hallucination. This enables learning
-            cultural vectors from synthetic data while mitigating the
-            exaggerated cultural depictions that may arise from biases
-            in the synthetic images. Second, our analysis reveals that
-            cultural knowledge is primarily encoded in deeper U-Net
-            blocks, while activation-space analysis reveals a strong
-            shared structure across countries. Finally, we investigate
-            the compositionality of cultural vectors. We find that
-            unlike prior work on task arithmetic, naively combining
-            cultural vectors fails to produce meaningful multi-cultural
-            behavior due to strong interference across cultures and
-            degrades generalization to unseen countries. To reduce
-            cultural interference, we introduce Cultural Activation
-            Preservation (CAP), which encourages the preservation of
-            other cultures’ representations during training and improves
-            compositionality. To improve generalization to unseen
-            countries, we further introduce Descriptor-Guided Merging
-            (DGM), a culturally aware approach that leverages textual
-            descriptors to estimate cross-cultural similarities and
-            merge cultural vectors. DGM improves both Task Arithmetic
-            and TIES, with TIES+DGM achieving the lowest mean rank
-            in human evaluation and ranking first in 10 of 11 countries.
-          </p>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TEASER -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body has-text-centered"
+           style="padding-top: 0;">
+
+        <img src="static/images/method.png"
+             alt="Overview of cultural vector learning and descriptor-guided merging"
+             style="width: 100%;"
+             fetchpriority="high"/>
+
+        <p class="subtitle is-6 has-text-justified"
+           style="margin-top: 1rem;">
+          <strong>Overview.</strong>
+          Cultural vectors capture cultural knowledge in
+          diffusion models. They can be scaled to control
+          cultural adaptation and composed through
+          descriptor-guided merging to enable culturally
+          grounded generation for unseen countries without
+          target-specific training data.
+        </p>
 
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-  <!-- LEARNING CULTURAL VECTORS -->
-<section class="section">
-  <div class="container is-max-desktop">
 
-    <h2 class="title is-3 has-text-centered">
-      Learning and Controlling Cultural Vectors
-    </h2>
+  <!-- ABSTRACT -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
 
-    <div class="content has-text-justified">
-      <p>
-        Cultural vectors provide a simple mechanism for
-        representing and controlling cultural knowledge in
-        text-to-image diffusion models. We show that cultural
-        vectors can be effectively learned from synthetic data,
-        improving cultural faithfulness by 18.9% over the
-        pre-trained model on CULTIVate.
-        By scaling cultural vectors at inference time,
-        we can control the strength of cultural adaptation
-        while mitigating cultural exaggeration and hallucination.
-      </p>
+          <h2 class="title is-3">Abstract</h2>
+
+          <div class="content has-text-justified">
+            <p>
+              Text-to-image diffusion models often struggle to faithfully
+              represent diverse cultural contexts. We study culturally
+              grounded image generation through cultural vectors, defined
+              as the difference between model parameters fine-tuned on
+              culturally grounded data and their pre-trained counterparts.
+              First, we show that scaling cultural vectors at inference
+              time controls the trade-off between cultural alignment,
+              exaggeration, and hallucination. This enables learning
+              cultural vectors from synthetic data while mitigating the
+              exaggerated cultural depictions that may arise from biases
+              in the synthetic images. Second, our analysis reveals that
+              cultural knowledge is primarily encoded in deeper U-Net
+              blocks, while activation-space analysis reveals a strong
+              shared structure across countries. Finally, we investigate
+              the compositionality of cultural vectors. We find that
+              unlike prior work on task arithmetic, naively combining
+              cultural vectors fails to produce meaningful multi-cultural
+              behavior due to strong interference across cultures and
+              degrades generalization to unseen countries. To reduce
+              cultural interference, we introduce Cultural Activation
+              Preservation (CAP), which encourages the preservation of
+              other cultures’ representations during training and improves
+              compositionality. To improve generalization to unseen
+              countries, we further introduce Descriptor-Guided Merging
+              (DGM), a culturally aware approach that leverages textual
+              descriptors to estimate cross-cultural similarities and
+              merge cultural vectors. DGM improves both Task Arithmetic
+              and TIES, with TIES+DGM achieving the lowest mean rank
+              in human evaluation and ranking first in 10 of 11 countries.
+            </p>
+          </div>
+
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="has-text-centered">
-      <img src="static/images/scaling.png"
-           alt="Effect of inference-time cultural vector scaling"
-           style="width: 100%;"
-           loading="lazy"/>
 
-      <p class="subtitle is-6"
-         style="margin-top: 1rem;">
-        Inference-time scaling controls the trade-off between
-        cultural alignment and exaggeration.
-      </p>
-    </div>
+  <!-- KEY FINDINGS -->
+  <section class="section">
+    <div class="container is-max-desktop">
 
-  </div>
-</section>
-  
+      <h2 class="title is-3 has-text-centered">
+        Key Findings
+      </h2>
 
-<!-- OVERVIEW IMAGE SECTION
-Currently hidden until a figure is available.
+      <div class="content has-text-justified">
 
-<section class="section">
-<div class="container is-max-desktop">
-<div class="columns is-centered">
-<div class="column has-text-centered">
+        <p>
+          We investigate how cultural knowledge can be learned,
+          controlled, and composed within text-to-image diffusion models.
+          Our study reveals three main findings:
+        </p>
 
-<img src="static/images/intro.png"
-     alt="Overview of Learning Cultural Vectors for Cross-Cultural Generation"
-     loading="lazy"/>
+        <ul>
+          <li>
+            <strong>Learning and controlling cultural knowledge.</strong>
+            Cultural vectors can be effectively learned from synthetic
+            data, improving cultural faithfulness by 18.9% over the
+            pre-trained model on CULTIVate. Inference-time scaling
+            enables control over cultural adaptation while mitigating
+            exaggeration and hallucination.
+          </li>
 
-<p class="subtitle has-text-centered">
-Overview of cultural vector learning, analysis, and cross-cultural composition.
-</p>
+          <li>
+            <strong>Understanding cultural representations.</strong>
+            Cultural vectors capture meaningful cross-cultural
+            similarities. Our analysis reveals that cultural knowledge
+            is primarily encoded in deeper U-Net blocks and exhibits
+            a strong shared structure in activation space.
+          </li>
 
-</div>
-</div>
-</div>
-</section> -->
+          <li>
+            <strong>Cross-cultural composition and generalization.</strong>
+            Naively merging cultural vectors introduces cross-cultural
+            interference. Cultural Activation Preservation (CAP)
+            improves compositionality, while Descriptor-Guided Merging
+            (DGM) enables more effective generalization to unseen
+            countries. TIES+DGM ranks first in 10 of 11 countries
+            in human evaluation.
+          </li>
+        </ul>
 
-  
-<!-- TEASER -->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body has-text-centered">
-
-      <img src="static/images/method.png"
-           alt="Overview of cultural vector learning and descriptor-guided merging"
-           style="width: 100%;"
-           fetchpriority="high"/>
-
-      <p class="subtitle is-6 has-text-justified"
-         style="margin-top: 1rem;">
-        <strong>Overview.</strong>
-        Cultural vectors capture cultural knowledge in
-        diffusion models. They can be scaled to control
-        cultural adaptation and composed through
-        descriptor-guided merging to enable culturally
-        grounded generation for unseen countries without
-        target-specific training data.
-      </p>
+      </div>
 
     </div>
-  </div>
-</section>
+  </section>
 
 
-<!-- BIBTEX
-<section class="section" id="BibTeX">
-<div class="container is-max-desktop content">
+  <!-- QUALITATIVE RESULTS -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
 
-<div class="bibtex-header">
-<h2 class="title">BibTeX</h2>
-</div>
+      <h2 class="title is-3 has-text-centered">
+        Qualitative Results
+      </h2>
 
-<pre><code>@inproceedings{
-malakouti2026culturalvectors,
-title={Learning Cultural Vectors for Cross-Cultural Generation},
-author={Sina Malakouti and Deepti Ghadiyaram and Boqing Gong and Adriana Kovashka},
-booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
-year={2026}
+      <!-- Cultural Vector Scaling -->
+      <div class="has-text-centered"
+           style="margin-bottom: 2.5rem;">
+
+        <img src="static/images/scaling.png"
+             alt="Qualitative examples of inference-time cultural vector scaling"
+             style="width: 100%;"
+             loading="lazy"/>
+
+        <p class="subtitle is-6 has-text-justified"
+           style="margin-top: 1rem;">
+          <strong>Controllable cultural generation.</strong>
+          Scaling cultural vectors at inference time controls
+          the strength of cultural adaptation, improving cultural
+          alignment while mitigating exaggerated depictions.
+        </p>
+
+      </div>
+
+      <!-- Cross-Cultural Generation -->
+      <div class="has-text-centered">
+
+        <img src="static/images/qualitative.png"
+             alt="Qualitative comparison of pretrained models, cultural vectors, TIES, and TIES with descriptor-guided merging"
+             style="width: 100%;"
+             loading="lazy"/>
+
+        <p class="subtitle is-6 has-text-justified"
+           style="margin-top: 1rem;">
+          <strong>Cross-cultural generation.</strong>
+          Cultural vectors and Descriptor-Guided Merging (DGM)
+          produce more culturally grounded images in these
+          examples compared to the pre-trained model and naive
+          TIES merging. DGM enables cultural adaptation to unseen
+          countries without target-country training images or
+          additional fine-tuning.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- BIBTEX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+
+      <div class="bibtex-header">
+        <h2 class="title is-3">BibTeX</h2>
+      </div>
+
+      <pre><code>@inproceedings{malakouti2026culturalvectors,
+  title     = {Learning Cultural Vectors for Cross-Cultural Generation},
+  author    = {Malakouti, Sina and Ghadiyaram, Deepti and Gong, Boqing and Kovashka, Adriana},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
 }</code></pre>
 
-</div>
-</section>
--->
+    </div>
+  </section>
 
 </main>
 
+
+<!-- FOOTER -->
 <footer class="footer">
-<div class="container">
-<div class="columns is-centered">
-<div class="column is-8">
-<div class="content has-text-centered">
-<p>
-this page is under development
-</p>
-<p>
-This page was built using the Academic Project Page Template.
-</p>
-</div>
-</div>
-</div>
-</div>
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+
+          <p class="is-size-7">
+            This page was built using the Academic Project Page Template.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
 </footer>
 
 </body>
